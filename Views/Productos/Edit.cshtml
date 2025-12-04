@@ -1,0 +1,70 @@
+@model MvcMysqlCrud.Models.Producto
+
+@{
+    // Define el título que aparecerá en la pestaña del navegador
+    ViewData["Title"] = "Editar Producto";
+}
+
+<h1>Editar Producto</h1>
+
+<h4>@Model.Nombre</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        @*
+            El Tag Helper asp-action="Edit" apunta a la acción [HttpPost] Edit del controlador
+            y enviará los datos del formulario (incluido el ID) a esa acción.
+        *@
+        <form asp-action="Edit">
+            
+            @* Muestra cualquier error de validación a nivel del modelo, si existe. *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @* Este campo es OBLIGATORIO. Envía el Id del producto original de vuelta al servidor
+                para que el método [HttpPost] Edit sepa qué registro actualizar.
+            *@
+            <input type="hidden" asp-for="Id" />
+
+            @* ------------------- Campo Nombre ------------------- *@
+            <div class="form-group mb-3">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                @* Muestra mensajes de error de validación para el campo Nombre *@
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            @* ------------------- Campo Precio ------------------- *@
+            <div class="form-group mb-3">
+                <label asp-for="Precio" class="control-label"></label>
+                <input asp-for="Precio" class="form-control" />
+                @* Muestra mensajes de error de validación para el campo Precio *@
+                <span asp-validation-for="Precio" class="text-danger"></span>
+            </div>
+
+            @* ------------------- Campo Descripción ------------------- *@
+            <div class="form-group mb-3">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <textarea asp-for="Descripcion" class="form-control"></textarea>
+                @* Dado que Descripcion es opcional (string?), no necesita un validation-for tan estricto *@
+            </div>
+
+            @* ------------------- Botón de Envío ------------------- *@
+            <div class="form-group mt-3">
+                <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="mt-3">
+    @* Enlace para volver a la página de listado (Index) *@
+    <a asp-action="Index">Volver al Listado</a>
+</div>
+
+@section Scripts {
+    @{
+        // Esto es necesario para que la validación del lado del cliente (client-side validation) funcione
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
